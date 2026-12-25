@@ -48,10 +48,10 @@ export async function onRequestGet({ request, env, waitUntil }) {
       const row = rows.find((p) => p && p.sku === sku);
       const price = Number(row && row.unitPrice);
       if (!Number.isFinite(price) || price <= 0) throw new Error("no valid price for " + sku);
-      prices[sku] = price;
+      prices[sku.replace(/^PCI-/, "")] = price;
     }
     const ok = json(
-      { source: "pci-feed", asOf: feed.generated_at || null, prices },
+      { source: "price-feed", asOf: feed.generated_at || null, prices },
       200,
       `public, max-age=${CACHE_SECONDS}`
     );
